@@ -11,7 +11,7 @@ import sys
 from .compat import BaseProcess
 
 
-class LokyProcess(BaseProcess):
+class LokyProcess():
     _start_method = 'loky'
 
     def __init__(self, group=None, target=None, name=None, args=(),

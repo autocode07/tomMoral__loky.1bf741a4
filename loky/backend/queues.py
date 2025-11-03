@@ -33,32 +33,6 @@ class Queue(mp_Queue):
 
     def __init__(self, maxsize=0, reducers=None, ctx=None):
 
-        if sys.version_info[:2] >= (3, 4):
-            super().__init__(maxsize=maxsize, ctx=ctx)
-        else:
-            if maxsize <= 0:
-                # Can raise ImportError (see issues #3770 and #23400)
-                maxsize = SEM_VALUE_MAX
-            if ctx is None:
-                ctx = get_context()
-            self._maxsize = maxsize
-            self._reader, self._writer = connection.Pipe(duplex=False)
-            self._rlock = ctx.Lock()
-            self._opid = os.getpid()
-            if sys.platform == 'win32':
-                self._wlock = None
-            else:
-                self._wlock = ctx.Lock()
-            self._sem = ctx.BoundedSemaphore(maxsize)
-
-            # For use by concurrent.futures
-            self._ignore_epipe = False
-
-            self._after_fork()
-
-            if sys.platform != 'win32':
-                util.register_after_fork(self, Queue._after_fork)
-
         self._reducers = reducers
 
     # Use custom queue set/get state to be able to reduce the custom reducers

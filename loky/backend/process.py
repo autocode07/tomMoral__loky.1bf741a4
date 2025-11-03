@@ -30,10 +30,8 @@ class LokyProcess(BaseProcess):
 
     @staticmethod
     def _Popen(process_obj):
-        if sys.platform == "win32":
-            from .popen_loky_win32 import Popen
-        else:
-            from .popen_loky_posix import Popen
+        """TODO: Implement this function"""
+        from .popen_loky import Popen
         return Popen(process_obj)
 
     if sys.version_info < (3, 3):
